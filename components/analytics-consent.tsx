@@ -59,7 +59,10 @@ function applyChoice(choice: ConsentChoice) {
   }
 
   window.dataLayer = window.dataLayer || []
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(args)
+  // Match the Google tag snippet. It consumes Arguments objects in the data layer.
+  window.gtag = function gtag() {
+    window.dataLayer?.push(arguments)
+  }
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
