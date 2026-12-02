@@ -14,6 +14,8 @@ const content = `# Morbia
 ## Información vigente
 
 - Sitio: https://www.morbia.com.mx/
+- Conoce a Morbia: https://www.morbia.com.mx/nosotros
+- Contacto y cotizaciones: https://www.morbia.com.mx/contacto
 - Catálogo de servicios: https://www.morbia.com.mx/servicios-tecnologicos-puebla-tlaxcala
 - Presencia digital: https://www.morbia.com.mx/servicios/presencia-digital
 - Páginas web y aplicaciones: https://www.morbia.com.mx/servicios/paginas-web

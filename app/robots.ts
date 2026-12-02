@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-const siteUrl = "https://www.morbia.com.mx"
+import { siteUrl } from "@/lib/seo-content"
 
 export default function robots(): MetadataRoute.Robots {
   return {

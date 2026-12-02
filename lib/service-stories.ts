@@ -14,7 +14,7 @@ export type ServiceStory = {
 export const serviceStories: Record<string, ServiceStory> = {
   "presencia-digital": {
     headline: "Una presencia digital clara, de principio a fin.",
-    summary: "Conecta SEO, Google Maps, redes sociales, fotografía, video y campañas para presentar tu negocio con coherencia y facilitar el contacto.",
+    summary: "Morbia ayuda a negocios a actualizar su sitio, el Perfil de Empresa en Google y sus redes. Podemos producir fotos y videos, trabajar el SEO o medir qué canales generan solicitudes.",
     imageAlt: "Pin de ubicación iluminado sobre un mapa oscuro con el mensaje: Pon tu empresa en el mapa digital",
     audience: "Para negocios que quieren explicar mejor lo que ofrecen, mantener sus canales al día y entender qué acciones acercan a sus clientes.",
     overview: [
@@ -52,12 +52,13 @@ export const serviceStories: Record<string, ServiceStory> = {
       { question: "¿Ustedes toman las fotos y producen los videos?", answer: "Sí, cuando la producción forma parte del alcance acordado. Definimos qué contenido se necesita, dónde se realizará, los formatos y las entregas antes de programar la sesión." },
       { question: "¿El presupuesto de anuncios está incluido?", answer: "No. Los honorarios de planeación y gestión se especifican por separado de la inversión que el cliente autoriza y paga a Google, Meta u otra plataforma." },
       { question: "¿Cómo sabré si la estrategia funciona?", answer: "Acordamos los indicadores y, con tu autorización, revisamos el desempeño orgánico en Search Console y las visitas o acciones medibles en GA4, el perfil de Google y los paneles de anuncios. El detalle depende de los permisos y de que la medición esté configurada correctamente." },
+      { question: "¿Qué revisan si bajan las visitas de mi sitio?", answer: "Comparamos clics e impresiones de Google en Search Console con visitas y acciones en GA4. Si bajan las impresiones, revisamos qué páginas y búsquedas perdieron visibilidad. Si los clics siguen llegando pero GA4 registra menos visitas, revisamos la etiqueta, el consentimiento y los cambios de medición.", sourceUrl: "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops", sourceLabel: "Guía de Google para diagnosticar caídas de tráfico" },
       { question: "¿Cómo aviso a Google de una página nueva o actualizada?", answer: "Con acceso de propietario o usuario completo en Search Console, inspecciona la URL canónica y usa Solicitar indexación para una página pública que gestionas. Para varias páginas, envía el sitemap.xml. Antes verifica que la página responda correctamente, no tenga noindex ni bloqueo de rastreo y use el canonical esperado. La solicitud y el sitemap ayudan a descubrir cambios, pero no garantizan rastreo, indexación ni posición.", sourceUrl: "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl", sourceLabel: "Guía oficial de Google para solicitar rastreo" },
     ],
   },
   "paginas-web": {
-    headline: "Tu web, trabajando para tu negocio.",
-    summary: "Una página que explica tu valor, genera confianza y facilita que el siguiente cliente dé el primer paso.",
+    headline: "Páginas web y aplicaciones para empresas",
+    summary: "Diseñamos sitios, catálogos y portales para que tus clientes puedan consultar lo que ofreces y pedir una cotización. También podemos conectar el formulario con las herramientas que usa tu equipo.",
     imageAlt: "Una página abre camino. Entrada de piedra clara hacia un jardín iluminado",
     audience: "Para negocios que quieren presentar mejor lo que hacen y empresas que necesitan ordenar su atención en línea.",
     overview: [
@@ -94,8 +95,8 @@ export const serviceStories: Record<string, ServiceStory> = {
     ],
   },
   chatbots: {
-    headline: "Cada conversación merece una respuesta.",
-    summary: "Ayuda a tus clientes a resolver dudas y dar el siguiente paso, incluso cuando tu equipo está ocupado.",
+    headline: "Chatbots con IA para tu web y WhatsApp",
+    summary: "Un chatbot de Morbia puede responder sobre servicios u horarios, reunir los datos de una solicitud y pasar la conversación a tu equipo cuando hace falta atención humana.",
     imageAlt: "Atención con un siguiente paso. Una ruta turquesa conecta tres piezas sobre piedra clara",
     audience: "Para negocios que reciben consultas repetidas, atienden fuera de horario o quieren dar mejor seguimiento a sus oportunidades.",
     overview: [
@@ -133,7 +134,7 @@ export const serviceStories: Record<string, ServiceStory> = {
   },
   "automatizacion-de-procesos": {
     headline: "Que el trabajo avance sin perseguirlo.",
-    summary: "Conecta tareas, avisos y seguimientos para que tu equipo recupere tiempo y tenga claro qué sigue.",
+    summary: "Automatizamos el paso entre tareas que ya existen. Por ejemplo, un formulario puede guardar una solicitud, avisar a la persona responsable y dejar un recordatorio si falta respuesta.",
     imageAlt: "Avisos que sostienen el avance. Tres canales en una pared de piedra con una pieza turquesa",
     audience: "Para equipos que dependen de recordatorios, capturas repetidas y seguimientos manuales para que la operación avance.",
     overview: [
@@ -171,7 +172,7 @@ export const serviceStories: Record<string, ServiceStory> = {
   },
   rpa: {
     headline: "Las tareas repetidas pueden pesar menos.",
-    summary: "Deja las capturas y movimientos rutinarios en un recorrido organizado, y a tu equipo las decisiones que importan.",
+    summary: "RPA es automatización robótica de procesos. Un robot de software puede copiar datos entre sistemas, actualizar registros y señalar los casos que una persona debe revisar.",
     imageAlt: "Repite lo definido, con control. Piezas claras recorren un mecanismo circular sobre fondo oscuro",
     audience: "Para áreas administrativas y operativas que repiten los mismos pasos entre herramientas, documentos y sistemas.",
     overview: [
@@ -209,7 +210,7 @@ export const serviceStories: Record<string, ServiceStory> = {
   },
   "inteligencia-artificial": {
     headline: "Tu conocimiento, más cerca de tu equipo.",
-    summary: "Convierte documentos, preguntas y datos dispersos en ayuda útil para el trabajo de cada día.",
+    summary: "Integramos IA en tareas concretas de un equipo, como consultar documentos aprobados, clasificar solicitudes o preparar borradores para revisión humana.",
     imageAlt: "IA desde fuentes confiables. Paneles transparentes sobre una superficie azul oscuro",
     audience: "Para empresas que quieren usar inteligencia artificial en una necesidad concreta de atención, información o trabajo interno.",
     overview: [
@@ -247,7 +248,7 @@ export const serviceStories: Record<string, ServiceStory> = {
   },
   "analisis-de-datos": {
     headline: "Ve lo importante. Decide con contexto.",
-    summary: "Reúne la información de tu negocio en una lectura clara para saber dónde poner atención y qué hacer después.",
+    summary: "Reunimos datos de ventas, solicitudes u operación en reportes y tableros. Tu equipo puede seguir los indicadores acordados, detectar pendientes y comparar periodos.",
     imageAlt: "Un indicador, una pregunta. Una esfera transparente sobre una placa turquesa",
     audience: "Para empresas que necesitan entender ventas, seguimiento y operación sin perseguir archivos ni preparar reportes desde cero.",
     overview: [

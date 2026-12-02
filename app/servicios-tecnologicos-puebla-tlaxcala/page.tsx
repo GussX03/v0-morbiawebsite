@@ -1,43 +1,39 @@
-import type { Metadata } from "next"
 import Link from "next/link"
-import { TbArrowDown as ArrowDown, TbArrowLeft as ArrowLeft, TbArrowRight as ArrowRight, TbCheck as Check, TbChevronRight as ChevronRight } from "react-icons/tb"
+import { TbArrowDown as ArrowDown, TbArrowRight as ArrowRight, TbCheck as Check } from "react-icons/tb"
 import AnalyticsLink from "@/components/analytics-link"
+import SeoStructuredData from "@/components/seo-structured-data"
+import SiteBreadcrumb from "@/components/site-breadcrumb"
 import SiteHeader from "@/components/site-header"
 import ServiceMotion from "@/components/service-motion"
 import ServiceArtwork from "@/components/service-artwork"
 import { ServiceApproach, ServiceContact, ServiceFooter } from "@/components/service-shared"
 import { serviceIcons } from "@/components/service-icons"
-import { regionalCapabilities, regionalServiceGroups, servicePages, siteUrl } from "@/lib/seo-content"
+import { regionalServiceGroups, servicePages } from "@/lib/seo-content"
+import { breadcrumbEntity, canonicalUrl, pageEntity, pageMetadata, publicPages, type Breadcrumb } from "@/lib/site-seo"
 import { serviceStories } from "@/lib/service-stories"
 import { serviceImages } from "@/lib/service-images"
 
-export const metadata: Metadata = {
-  title: "Servicios de tecnología en Puebla y Tlaxcala",
-  description: "Descubre presencia digital, SEO, Google Maps, páginas web, chatbots, automatización, RPA, inteligencia artificial y datos para tu negocio.",
-  alternates: { canonical: "/servicios-tecnologicos-puebla-tlaxcala" },
-  openGraph: {
-    title: "Servicios de tecnología en Puebla y Tlaxcala | Morbia",
-    description: "Soluciones para atender mejor, recuperar tiempo y decidir con claridad. Encuentra el siguiente paso para tu negocio con Morbia.",
-    url: `${siteUrl}/servicios-tecnologicos-puebla-tlaxcala`,
-    images: [{ url: serviceImages["inteligencia-artificial"].src, width: serviceImages["inteligencia-artificial"].width, height: serviceImages["inteligencia-artificial"].height, alt: "Tecnología con propósito. Morbia" }],
-  },
-}
+const page = publicPages.services
+export const metadata = pageMetadata(page)
 
-const pageUrl = `${siteUrl}/servicios-tecnologicos-puebla-tlaxcala`
-const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "CollectionPage", "@id": `${pageUrl}#webpage`, url: pageUrl,
-      name: "Servicios de tecnología en Puebla y Tlaxcala",
-      description: "Servicios de tecnología para empresas. Morbia se ubica en Puebla y Tlaxcala y trabaja en proyectos remotos de presencia digital, SEO, páginas web, chatbots, automatización, RPA, inteligencia artificial y análisis de datos.",
-      inLanguage: "es-MX", isPartOf: { "@id": `${siteUrl}/#website` }, about: { "@id": `${siteUrl}/#organization` },
-      mainEntity: { "@type": "ItemList", numberOfItems: regionalServiceGroups.length, itemListElement: regionalServiceGroups.map((service, index) => ({ "@type": "ListItem", position: index + 1, name: service.title, url: `${siteUrl}/servicios/${service.slug}` })) },
-      mentions: { "@type": "ItemList", name: "Capacidades de los servicios de Morbia", numberOfItems: regionalCapabilities.length, itemListElement: regionalCapabilities.map((name, index) => ({ "@type": "ListItem", position: index + 1, name })) },
-    },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl }, { "@type": "ListItem", position: 2, name: "Servicios de tecnología en Puebla y Tlaxcala", item: pageUrl }] },
-  ],
+const crumbs: Breadcrumb[] = [{ name: "Inicio", path: "/" }, { name: "Servicios", path: page.path }]
+const breadcrumb = breadcrumbEntity(page, crumbs)
+const catalog = {
+  "@type": "ItemList",
+  "@id": `${canonicalUrl(page.path)}#catalogo`,
+  numberOfItems: regionalServiceGroups.length,
+  itemListElement: regionalServiceGroups.map(({ slug, title }, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: title,
+    item: canonicalUrl(`/servicios/${slug}`),
+  })),
 }
+const schema = [
+  { ...pageEntity(page, "CollectionPage"), mainEntity: { "@id": catalog["@id"] }, breadcrumb: { "@id": breadcrumb["@id"] } },
+  catalog,
+  breadcrumb,
+]
 
 const needs = [
   { title: "Quiero que mi negocio sea más fácil de encontrar", text: "Conecta el SEO, Google Maps, las redes y el contenido visual en una estrategia con prioridades claras.", slug: "presencia-digital", label: "Presencia digital" },
@@ -54,11 +50,11 @@ export default function ServiciosTecnologicosPueblaTlaxcalaPage() {
       <ServiceMotion>
         <section className="service-hero morbia-diagonal">
           <div className="service-container">
-            <nav className="service-breadcrumb" aria-label="Ruta de navegación"><Link href="/#servicios" className="inline-flex items-center gap-2"><ArrowLeft size={15} /> Volver a la portada</Link><ChevronRight size={13} aria-hidden="true" /><span>Servicios</span></nav>
+            <SiteBreadcrumb crumbs={crumbs} />
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
               <div data-service-hero-copy>
-                <h1 className="max-w-2xl text-[2.15rem] font-black leading-[1.12] tracking-[-.045em] sm:text-5xl xl:text-[3.5rem]">Tu negocio puede <span className="text-[#65eee1]">trabajar mejor.</span></h1>
-                <p className="mt-6 max-w-xl text-lg leading-8 text-[#d5e8ed]">Atiende mejor, recupera tiempo y decide con claridad. Encuentra la tecnología que tiene sentido para tu siguiente paso.</p>
+                <h1 className="max-w-2xl text-[2.15rem] font-black leading-[1.12] tracking-[-.045em] sm:text-5xl xl:text-[3.5rem]">Servicios de tecnología y <span className="text-[#65eee1]">marketing digital</span></h1>
+                <p className="mt-6 max-w-xl text-lg leading-8 text-[#d5e8ed]">Morbia diseña sitios web y chatbots, automatiza tareas y ayuda a negocios a mejorar su presencia en Google y redes. Tenemos base en Puebla y Tlaxcala y trabajamos con equipos de cualquier ubicación.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"><a href="#soluciones" className="service-button">Encuentra tu solución <ArrowDown size={17} /></a><a href="#hablemos" className="service-button service-button-secondary">Hablemos hoy <ArrowRight size={17} /></a></div>
               </div>
               <div data-service-hero-image>
@@ -108,7 +104,7 @@ export default function ServiciosTecnologicosPueblaTlaxcalaPage() {
         <ServiceContact />
         <ServiceFooter />
       </ServiceMotion>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SeoStructuredData nodes={schema} />
     </main>
   )
 }

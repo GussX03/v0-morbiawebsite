@@ -59,6 +59,7 @@
     "react-icons": "^5.7.0",
     "react-resizable-panels": "latest",
     "recharts": "latest",
+    "sharp": "0.34.5",
     "sonner": "latest",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",

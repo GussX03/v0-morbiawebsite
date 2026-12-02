@@ -1,4 +1,13 @@
 export const siteUrl = "https://www.morbia.com.mx"
+export const servicesPath = "/servicios-tecnologicos-puebla-tlaxcala"
+
+export const businessContact = {
+  email: "contacto@morbia.com.mx",
+  phone: "+522215268440",
+  phoneLabel: "+52 221 526 8440",
+  whatsapp: "https://wa.me/522215268440",
+  maps: "https://www.google.com/maps/place/Morbia/@19.0400474,-98.1921822,12z/data=!3m1!4b1!4m6!3m5!1s0xaaa0000f18d746cf:0x95d6e124df4644ed!8m2!3d19.0400474!4d-98.1921822!16s%2Fg%2F11n3ppxs3r",
+} as const
 
 export const regionalServiceGroups = [
   {
@@ -94,15 +103,15 @@ export const servicePages = [
   {
     slug: "presencia-digital",
     title: "Presencia digital y marketing para empresas",
-    description: "Conecta SEO, Google Maps, redes sociales, fotografía, video y campañas para presentar tu negocio con coherencia y facilitar el contacto.",
+    description: "Morbia coordina el SEO, Google Maps, redes sociales, foto, video y anuncios de tu negocio. Identifica qué canales generan visitas y contactos.",
     intro: "La presencia digital reúne los lugares donde una persona descubre tu negocio, compara opciones y decide si quiere contactarte.",
     focus: "Revisamos tu sitio, buscadores, perfil de Google y redes para priorizar SEO, contenido, fotografía y video o publicidad según tus objetivos y recursos.",
     outcome: "Una presencia más coherente y una medición útil para decidir qué mejorar, sin prometer posiciones ni resultados fuera de nuestro control.",
   },
   {
     slug: "paginas-web",
-    title: "Páginas web y aplicaciones web",
-    description: "Sitios web, portales y herramientas digitales para que tus clientes entiendan tus servicios, encuentren información y envíen solicitudes claras.",
+    title: "Diseño de páginas web y aplicaciones",
+    description: "Morbia diseña páginas web, catálogos y portales para empresas. Ayuda a tus clientes a consultar servicios, pedir una cotización o enviar una solicitud.",
     intro: "Tu sitio es el espacio propio donde explicas lo que haces, respondes dudas y ayudas a tus clientes a dar el siguiente paso.",
     focus: "Diseñamos desde sitios corporativos hasta herramientas propias que respetan la forma en que tu negocio ya trabaja y pueden evolucionar contigo.",
     outcome: "Una experiencia clara para tus clientes y un punto de partida más ordenado para tu operación.",
@@ -110,7 +119,7 @@ export const servicePages = [
   {
     slug: "chatbots",
     title: "Chatbots con inteligencia artificial",
-    description: "Chatbots para sitio web y WhatsApp que responden, orientan y canalizan conversaciones para que ninguna oportunidad se quede esperando.",
+    description: "Chatbots con IA para sitios web y WhatsApp. Responden preguntas frecuentes, recaban datos para una cotización y derivan casos a tu equipo.",
     intro: "Cada mensaje es una oportunidad para orientar mejor. Un chatbot bien diseñado acompaña la conversación, entiende el siguiente paso y sabe cuándo llevarla con una persona.",
     focus: "Construimos asistentes para resolver dudas frecuentes, calificar solicitudes y conectar cada conversación con el equipo o proceso indicado.",
     outcome: "Atención disponible cuando tus clientes la necesitan, sin perder el contexto de tu negocio.",

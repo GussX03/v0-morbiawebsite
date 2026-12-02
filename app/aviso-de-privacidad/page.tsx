@@ -1,15 +1,12 @@
-import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { PrivacyPreferencesButton } from "@/components/analytics-consent"
+import SeoStructuredData from "@/components/seo-structured-data"
+import { pageEntity, pageMetadata, publicPages } from "@/lib/site-seo"
 import { TbClock as Clock, TbFileText as FileText, TbHelpCircle as HelpCircle, TbMail as Mail, TbMapPin as MapPin, TbPhone as Phone, TbSettings as Settings, TbShieldCheck as ShieldCheck, TbTrash as Trash2 } from "react-icons/tb"
 
-export const metadata: Metadata = {
-  title: "Aviso de privacidad de FinZen",
-  description:
-    "Aviso de Privacidad de FinZen, aplicación móvil iOS desarrollada por Morbia para finanzas personales.",
-  alternates: { canonical: "/aviso-de-privacidad" },
-}
+const page = publicPages.privacy
+export const metadata = pageMetadata(page)
 
 const privacyEmail = "privacy@morbia.com.mx"
 
@@ -617,6 +614,7 @@ export default function PrivacyNoticePage() {
           </div>
         </div>
       </footer>
+      <SeoStructuredData nodes={[pageEntity(page)]} />
     </main>
   )
 }

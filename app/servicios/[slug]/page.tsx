@@ -1,14 +1,17 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { TbArrowDown as ArrowDown, TbArrowLeft as ArrowLeft, TbArrowRight as ArrowRight, TbCheck as Check, TbChevronRight as ChevronRight, TbPlus as Plus } from "react-icons/tb"
+import { TbArrowDown as ArrowDown, TbArrowLeft as ArrowLeft, TbArrowRight as ArrowRight, TbCheck as Check, TbPlus as Plus } from "react-icons/tb"
 import AnalyticsLink from "@/components/analytics-link"
+import SeoStructuredData from "@/components/seo-structured-data"
+import SiteBreadcrumb from "@/components/site-breadcrumb"
 import SiteHeader from "@/components/site-header"
 import ServiceMotion from "@/components/service-motion"
 import ServiceArtwork from "@/components/service-artwork"
 import { ServiceApproach, ServiceContact, ServiceFooter } from "@/components/service-shared"
 import { serviceIcons } from "@/components/service-icons"
-import { regionalServiceGroups, servicePageBySlug, servicePages, siteUrl } from "@/lib/seo-content"
+import { regionalServiceGroups, servicePageBySlug, servicePages, servicesPath, siteUrl } from "@/lib/seo-content"
+import { breadcrumbEntity, canonicalUrl, organizationId, pageEntity, pageMetadata, serviceArea, serviceSeo, type Breadcrumb } from "@/lib/site-seo"
 import { serviceStories } from "@/lib/service-stories"
 import { serviceImages } from "@/lib/service-images"
 
@@ -19,16 +22,7 @@ export function generateStaticParams() { return servicePages.map(({ slug }) => (
 export async function generateMetadata({ params }: ServiceRouteProps): Promise<Metadata> {
   const { slug } = await params
   const service = servicePageBySlug.get(slug)
-  const story = serviceStories[slug]
-  if (!service || !story) return {}
-  const url = `/servicios/${service.slug}`
-  return {
-    title: service.title,
-    description: service.description,
-    alternates: { canonical: url },
-    openGraph: { title: `${service.title} | Morbia`, description: service.description, url: `${siteUrl}${url}`, images: [{ url: serviceImages[service.slug].src, width: serviceImages[service.slug].width, height: serviceImages[service.slug].height, alt: story.imageAlt }] },
-    twitter: { card: "summary_large_image", title: `${service.title} | Morbia`, description: service.description, images: [serviceImages[service.slug].src] },
-  }
+  return service ? pageMetadata(serviceSeo(service)) : {}
 }
 
 export default async function ServicePage({ params }: ServiceRouteProps) {
@@ -38,24 +32,50 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
   const story = serviceStories[slug]
   if (!service || !group || !story) notFound()
   const Icon = serviceIcons[group.slug]
-  const pageUrl = `${siteUrl}/servicios/${service.slug}`
-  const schema = {
-    "@context": "https://schema.org", "@graph": [
-      {
-        "@type": "Service", "@id": `${pageUrl}#service`, name: service.title, description: service.description, url: pageUrl,
-        image: `${siteUrl}${serviceImages[service.slug].src}`, provider: { "@id": `${siteUrl}/#organization` },
-        areaServed: [{ "@type": "Country", name: "México" }, { "@type": "City", name: "Puebla, Puebla, México" }, { "@type": "State", name: "Tlaxcala, México" }],
-      },
-      { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: service.title, description: service.description, inLanguage: "es-MX", isPartOf: { "@id": `${siteUrl}/#website` }, mainEntity: { "@id": `${pageUrl}#service` } },
-      {
-        "@type": "BreadcrumbList", itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Servicios", item: `${siteUrl}/servicios-tecnologicos-puebla-tlaxcala` },
-          { "@type": "ListItem", position: 3, name: service.title, item: pageUrl },
-        ],
-      },
-    ],
-  }
+  const page = serviceSeo(service)
+  const pageUrl = canonicalUrl(page.path)
+  const crumbs: Breadcrumb[] = [
+    { name: "Inicio", path: "/" },
+    { name: "Servicios", path: servicesPath },
+    { name: service.title, path: page.path },
+  ]
+  const breadcrumb = breadcrumbEntity(page, crumbs)
+  const webPage = pageEntity(page)
+  const serviceId = `${pageUrl}#service`
+  const faqId = `${pageUrl}#preguntas`
+  const schema = [
+    {
+      ...webPage,
+      mainEntity: { "@id": serviceId },
+      breadcrumb: { "@id": breadcrumb["@id"] },
+      hasPart: { "@id": faqId },
+    },
+    {
+      "@type": "Service",
+      "@id": serviceId,
+      url: pageUrl,
+      name: service.title,
+      serviceType: group.title,
+      description: service.description,
+      image: `${siteUrl}/images/services/${service.slug}.webp`,
+      provider: { "@id": organizationId },
+      areaServed: serviceArea,
+    },
+    breadcrumb,
+    {
+      "@type": "FAQPage",
+      "@id": faqId,
+      url: faqId,
+      name: "Preguntas frecuentes",
+      inLanguage: "es-MX",
+      isPartOf: { "@id": webPage["@id"] },
+      mainEntity: story.questions.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ]
 
   return (
     <main className="service-page min-h-[100dvh] overflow-x-clip bg-[#f4fbff] text-[#062b52]">
@@ -63,7 +83,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
       <ServiceMotion>
         <section className="service-hero morbia-diagonal">
           <div className="service-container">
-            <nav aria-label="Ruta de navegación" className="service-breadcrumb flex-wrap"><Link href={`/servicios-tecnologicos-puebla-tlaxcala#${slug}`} className="inline-flex items-center gap-2"><ArrowLeft size={15} /> Todos los servicios</Link><ChevronRight size={13} aria-hidden="true" /><span>{group.title}</span></nav>
+            <SiteBreadcrumb crumbs={crumbs} />
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-14">
               <div data-service-hero-copy>
                 <p className="flex items-center gap-2.5 text-sm font-bold text-[#6beee3]"><Icon size={21} strokeWidth={1.8} />{service.title}</p>
@@ -118,7 +138,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
 
         <section className="service-section" id="preguntas">
           <div className="service-container grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
-            <div data-service-reveal><h2 className="service-heading">Antes de dar el siguiente paso.</h2><p className="service-lead">Respuestas claras para empezar a valorar si este servicio tiene sentido para tu negocio.</p></div>
+            <div data-service-reveal><h2 className="service-heading">Preguntas frecuentes</h2><p className="service-lead">Respuestas para valorar si este servicio tiene sentido para tu negocio.</p></div>
             <div data-service-reveal>{story.questions.map((item) => <details key={item.question} className="service-faq border-b border-[#c8e2e8]"><summary>{item.question}<Plus size={21} aria-hidden="true" /></summary><p>{item.answer}</p>{item.sourceUrl && <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="mb-6 inline-flex text-sm font-semibold text-[#08718a] underline underline-offset-4 hover:text-[#043b66]">{item.sourceLabel ?? "Fuente oficial"}</a>}</details>)}</div>
           </div>
         </section>
@@ -129,7 +149,7 @@ export default async function ServicePage({ params }: ServiceRouteProps) {
         <ServiceContact service={service.title} />
         <ServiceFooter />
       </ServiceMotion>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <SeoStructuredData nodes={schema} />
     </main>
   )
 }

@@ -31,10 +31,12 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [desktopMenu, setDesktopMenu] = useState("")
   const [isScrolled, setIsScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState<SectionId>(home ? "inicio" : "servicios")
+  const [homeSection, setHomeSection] = useState<SectionId>("inicio")
   const sentinel = useRef<HTMLSpanElement>(null)
   const mobileMenuButton = useRef<HTMLButtonElement>(null)
   const menuExpanded = desktopMenu === "servicios" || isMenuOpen
+  const activeSection = home ? homeSection : pathname === "/nosotros" ? "nosotros" : pathname.startsWith("/servicios") ? "servicios" : null
+  const contactHref = home ? "#contacto" : "/contacto"
 
   useEffect(() => {
     const breakpoint = window.matchMedia("(min-width: 1024px)")
@@ -55,7 +57,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
 
     const sectionObserver = new IntersectionObserver((entries) => {
       const visibleSection = entries.find((entry) => entry.isIntersecting)
-      if (visibleSection) setActiveSection(visibleSection.target.id as SectionId)
+      if (visibleSection) setHomeSection(visibleSection.target.id as SectionId)
     }, { rootMargin: "-18% 0px -60% 0px", threshold: 0 })
 
     if (home) navigation.forEach(([, id]) => {
@@ -76,7 +78,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
     if (home) {
       document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })
       window.history.replaceState(window.history.state, "", `#${id}`)
-      if (navigation.some(([, sectionId]) => sectionId === id)) setActiveSection(id as SectionId)
+      if (navigation.some(([, sectionId]) => sectionId === id)) setHomeSection(id as SectionId)
     }
   }
 
@@ -87,6 +89,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
   }
 
   const navLinkClass = (id: SectionId) => `relative whitespace-nowrap rounded py-2 text-sm font-medium transition after:absolute after:bottom-0 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-[#65eee1] after:transition-all after:duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65eee1] ${activeSection === id ? "text-white after:w-5" : "text-[#d5e8ed] after:scale-0"}`
+  const sectionHref = (id: SectionId) => home ? `#${id}` : id === "nosotros" ? "/nosotros" : `/#${id}`
 
   return (
     <>
@@ -134,14 +137,14 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
                     </>
                   ) : (
                     <NavigationMenu.Link asChild>
-                      <Link href={home ? `#${id}` : `/#${id}`} onClick={(event) => { if (home) event.preventDefault(); navigate(id) }} aria-current={activeSection === id ? (home ? "location" : "page") : undefined} className={navLinkClass(id)}>{label}</Link>
+                      <Link href={sectionHref(id)} onClick={(event) => { if (home) event.preventDefault(); navigate(id) }} aria-current={activeSection === id ? (home ? "location" : "page") : undefined} className={navLinkClass(id)}>{label}</Link>
                     </NavigationMenu.Link>
                   )}
                 </NavigationMenu.Item>
               ))}
             </NavigationMenu.List>
           </nav>
-          <Link href={home ? "#contacto" : "/#contacto"} onClick={(event) => { if (home) event.preventDefault(); navigate("contacto") }} className="service-button site-header-contact">Hablemos hoy <ArrowRight size={16} /></Link>
+          <Link href={contactHref} onClick={(event) => { if (home) event.preventDefault(); navigate("contacto") }} className="service-button site-header-contact">Hablemos hoy <ArrowRight size={16} /></Link>
           <button ref={mobileMenuButton} type="button" onClick={() => setIsMenuOpen((open) => !open)} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/25 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#65eee1] lg:hidden" aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={isMenuOpen} aria-controls="mobile-navigation">{isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}</button>
         </div>
             <NavigationMenu.Viewport className="site-services-viewport hidden border-t border-white/10 lg:block" />
@@ -152,7 +155,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
             <ul>
               {navigation.map(([label, id]) => (
                 <li key={id}>
-                  <Link href={home ? `#${id}` : `/#${id}`} onClick={(event) => { if (home) event.preventDefault(); navigate(id) }} aria-current={activeSection === id ? "location" : undefined} className={`block rounded py-3 text-sm font-medium transition-colors hover:text-[#74e5df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65eee1] ${activeSection === id ? "text-[#74e5df]" : "text-[#eaf6f7]"}`}>{label}</Link>
+                  <Link href={sectionHref(id)} onClick={(event) => { if (home) event.preventDefault(); navigate(id) }} aria-current={activeSection === id ? (home ? "location" : "page") : undefined} className={`block rounded py-3 text-sm font-medium transition-colors hover:text-[#74e5df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65eee1] ${activeSection === id ? "text-[#74e5df]" : "text-[#eaf6f7]"}`}>{label}</Link>
                   {id === "servicios" && (
                     <ul aria-label="Servicios de Morbia" className="mb-3 ml-0.5 border-l border-[#74e5df]/20 pl-4">
                       {servicePages.map((service) => {
@@ -166,7 +169,7 @@ export default function SiteHeader({ home = false }: { home?: boolean }) {
                 </li>
               ))}
             </ul>
-            <Link href={home ? "#contacto" : "/#contacto"} onClick={(event) => { if (home) event.preventDefault(); navigate("contacto") }} className="service-button mt-3 w-full">Hablemos hoy <ArrowRight size={16} /></Link>
+            <Link href={contactHref} onClick={(event) => { if (home) event.preventDefault(); navigate("contacto") }} className="service-button mt-3 w-full">Hablemos hoy <ArrowRight size={16} /></Link>
           </nav>
         )}
       </header>
