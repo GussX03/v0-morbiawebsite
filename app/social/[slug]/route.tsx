@@ -11,8 +11,8 @@ export function generateStaticParams() {
   return indexedPages.map(({ imageKey }) => ({ slug: imageKey }))
 }
 
-async function publicImage(path: string, mime: string) {
-  const bytes = await readFile(join(process.cwd(), "public", path))
+async function publicImage(filename: string, mime: string) {
+  const bytes = await readFile(join(process.cwd(), "public", "images", filename))
   return `data:${mime};base64,${bytes.toString("base64")}`
 }
 
@@ -30,8 +30,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!page) return new Response(null, { status: 404 })
 
   const [background, logo, artwork] = await Promise.all([
-    publicImage("images/morbia-diagonal-bg.jpg", "image/jpeg"),
-    publicImage("images/main-logo.png", "image/png"),
+    publicImage("morbia-diagonal-bg.jpg", "image/jpeg"),
+    publicImage("main-logo.png", "image/png"),
     page.path.startsWith("/servicios/") ? serviceArtwork(slug) : null,
   ])
 
